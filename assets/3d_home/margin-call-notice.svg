@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260">
+  <path d="M30 16h300v224H30Z" fill="#ede3cf" stroke="#8d7960" stroke-width="6"/>
+  <path d="M30 16h300v43H30Z" fill="#8e443b"/>
+  <text x="48" y="46" fill="#f4e8d3" font-family="sans-serif" font-size="20" font-weight="700">保证金追加通知</text>
+  <text x="48" y="91" fill="#544f45" font-family="sans-serif" font-size="15">证券账户维持担保比例不足</text>
+  <path d="M48 106h264m-264 26h264m-264 26h264" stroke="#b8ad98" stroke-width="2"/>
+  <text x="48" y="123" fill="#645b4e" font-family="sans-serif" font-size="13">杠杆亏损已触发强制平仓预警</text>
+  <text x="48" y="155" fill="#645b4e" font-family="sans-serif" font-size="13">请在当日 19:42 前补足差额</text>
+  <rect x="48" y="177" width="264" height="40" rx="3" fill="#d9cbb0"/>
+  <text x="64" y="203" fill="#8c3d37" font-family="monospace" font-size="18" font-weight="700">逾期将执行强制平仓</text>
+</svg>

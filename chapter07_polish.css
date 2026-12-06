@@ -1,0 +1,28 @@
+.c07-world{transform:translate(calc(-50% + var(--c07-look-x,0px)),calc(-50% + var(--c07-look-y,0px))) scale(1.035);transition:transform .23s ease-out}
+.c07-objective{left:auto;right:22px;top:105px;width:min(350px,36vw);max-width:none;border-left:0;border-right:2px solid #d2b786;text-align:right;background:#1d2d2bd9}
+.c07-objective.c07-objective-arrive{animation:c07ObjectiveArrive .7s ease-out}
+.c07-meter-loss{animation:c07MeterLoss 1.15s ease-out}
+.c07-meter-loss b{color:#ffe1d1}
+@keyframes c07ObjectiveArrive{0%{transform:translateX(18px);opacity:.3;box-shadow:0 0 25px #f0d18a}100%{transform:translateX(0);opacity:1;box-shadow:none}}
+@keyframes c07MeterLoss{0%,35%{background:#a63230bb;box-shadow:0 0 22px #e94240}100%{background:transparent;box-shadow:none}}
+@media(max-width:700px){.c07-objective{left:auto;right:11px;top:90px;width:min(220px,50vw);max-width:none}}
+.c07-prop--stub{left:24.2%;top:60.5%;width:5%;height:9%;transform:rotate(-12deg);opacity:.86}
+.c07-hs-stub{left:21%;top:59%;width:12%;height:15%}
+.c07-death{position:absolute;z-index:11;inset:0;overflow:hidden;background:#050b0d;pointer-events:none;animation:c07DeathFade 2.4s ease-in forwards}
+.c07-death img{width:100%;height:100%;object-fit:cover;filter:blur(1px) grayscale(.8) brightness(.7);animation:c07DeathFall 2.4s ease-in forwards}
+.c07-death:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 7%,#02111c 65%,#000 100%);animation:c07DeathVignette 2.4s ease-in forwards}
+.c07-death span{position:absolute;z-index:1;left:0;right:0;bottom:17%;text-align:center;color:#e4dcd0;font:22px "Noto Serif SC",serif;letter-spacing:.3em;text-shadow:0 2px 18px #000;animation:c07DeathCaption 2.4s ease-in forwards}
+.c07-failure-black{position:absolute;z-index:2;inset:0;display:grid;place-items:center;padding:8vw;background:#000;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s ease}
+.c07-death.is-black .c07-failure-black{opacity:1;visibility:visible}
+.c07-failure-black p{max-width:760px;color:#e6e2da;text-align:center;font:clamp(19px,2.1vw,31px)/1.7 "Noto Serif SC",serif;letter-spacing:.08em;opacity:0}
+.c07-failure-black p.is-visible{animation:c07FailureLine 1.4s ease-out both}
+@keyframes c07FailureLine{0%{opacity:0;filter:blur(8px);transform:translateY(10px)}35%,85%{opacity:1;filter:blur(0);transform:translateY(0)}100%{opacity:.78}}
+@keyframes c07DeathFade{0%{background:#38505b}100%{background:#000}}
+@keyframes c07DeathFall{0%{transform:scale(1);opacity:1}35%{transform:scale(1.15) rotate(-3deg);filter:blur(7px) grayscale(.9)}65%{transform:scale(1.8) rotate(8deg);opacity:.8}100%{transform:scale(3) rotate(14deg);opacity:0}}
+@keyframes c07DeathVignette{0%{opacity:.3}45%{opacity:.9}100%{opacity:1;background:#000}}
+@keyframes c07DeathCaption{0%,35%{opacity:0}55%{opacity:1}100%{opacity:0}}
+.c07-proof-drop{position:sticky;z-index:2;top:0;margin:12px 0;padding:12px;background:#233a3a;color:#e9e5d5;border:2px solid #8eaaa4;box-shadow:0 5px 18px #0006}
+.c07-proof-drop strong{font-size:13px;letter-spacing:.12em}.c07-proof-drop>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}.c07-proof-drop span{min-width:0;padding:9px 4px;border:1px dashed #96aca6;color:#bed0ca;text-align:center;font-size:11px}.c07-proof-drop span.is-filled{border-style:solid;background:#526e65;color:#fff1d5}.c07-proof-drop small{font-size:10px;color:#b5c5bb}
+.c07-proof-tile{cursor:grab!important}.c07-proof-tile:active{cursor:grabbing!important}
+.c07-report-paper{overflow:hidden}.c07-report-paper p{font-size:clamp(10px,.88vw,14px);line-height:1.55;margin:9px 0;text-align:left}.c07-report-photo{height:35%;margin-top:12px}.c07-report-paper>small:last-child{margin-top:8px;line-height:1.5}
+@media(max-width:700px){.c07-report-paper p{font-size:9px;line-height:1.35;margin:5px 0}.c07-report-photo{height:27%;margin-top:5px}}

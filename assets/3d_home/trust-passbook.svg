@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250">
+  <rect x="12" y="12" width="336" height="226" rx="14" fill="#315447" stroke="#c5ad7e" stroke-width="8"/>
+  <rect x="27" y="28" width="306" height="194" rx="7" fill="#e8dfc5" stroke="#708174" stroke-width="3"/>
+  <path d="M28 82h304" stroke="#a38f69" stroke-width="3"/>
+  <text x="48" y="66" fill="#40564a" font-family="sans-serif" font-size="22" font-weight="700">教育信托存折</text>
+  <text x="48" y="111" fill="#625c4d" font-family="sans-serif" font-size="15">卑尔根海洋生物学院学费</text>
+  <path d="M47 128h265m-265 32h265" stroke="#b8af9b" stroke-width="2"/>
+  <text x="48" y="151" fill="#6b6558" font-family="sans-serif" font-size="14">账户余额</text>
+  <text x="237" y="153" fill="#a33e36" font-family="monospace" font-size="24" font-weight="700">0.00</text>
+  <text x="48" y="191" fill="#706858" font-family="sans-serif" font-size="13">转入证券账户　− 186,400.00</text>
+</svg>

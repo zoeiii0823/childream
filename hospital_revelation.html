@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182322">
+  <title>CHILDDREAM · 失序病房</title>
+  <link rel="stylesheet" href="hospital_revelation.css">
+  <link rel="stylesheet" href="hospital_revelation_overrides.css">
+  <link rel="stylesheet" href="jin_followup.css">
+</head>
+<body>
+  <main id="game" class="game" aria-label="医院记忆章节">
+    <div id="scene" class="scene scene--ward">
+      <img id="sceneImage" class="scene-image" src="assets/3d_phase2/recovery-ward-base.png" alt="精神科病房">
+      <div class="scene-tint" aria-hidden="true"></div>
+      <div id="sceneProps" class="scene-props" aria-hidden="true"></div>
+      <div id="seaMist" class="sea-mist" aria-hidden="true"></div>
+      <div id="octopusMark" class="octopus-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 52C34 52 25 80 12 88M60 52C39 61 40 92 31 108M60 52C52 68 58 94 54 115M60 52C69 68 78 91 78 112M60 52C81 62 97 82 106 98M60 52C87 48 103 59 116 70M60 52C76 38 91 37 109 42M60 52C59 31 70 19 85 8"/><circle cx="60" cy="42" r="15"/><circle cx="53" cy="40" r="5"/><circle cx="67" cy="40" r="5"/></g><g fill="currentColor"><circle cx="12" cy="88" r="4"/><circle cx="31" cy="108" r="4"/><circle cx="54" cy="115" r="4"/><circle cx="78" cy="112" r="4"/><circle cx="106" cy="98" r="4"/><circle cx="116" cy="70" r="4"/><circle cx="109" cy="42" r="4"/><circle cx="85" cy="8" r="4"/></g></svg>
+      </div>
+      <div id="fallingFigure" class="falling-figure" aria-hidden="true"><i></i><b></b><em></em></div>
+      <div id="impactFlash" class="impact-flash" aria-hidden="true"></div>
+      <div id="sceneHotspots" class="scene-hotspots"></div>
+      <div id="wallClip" class="wall-clip hidden"><span></span><b>贴住墙面，持续向前</b><small>按住 2 秒</small></div>
+      <div id="blackout" class="blackout" aria-hidden="true"></div>
+    </div>
+
+    <header class="hud">
+      <div class="brand">CHILDDREAM <span>失序病房</span></div>
+      <div class="meters" aria-label="身体状态">
+        <div class="meter"><span>体力</span><div><i id="staminaBar"></i></div><b id="staminaValue">34</b></div>
+        <div class="meter"><span>精神</span><div><i id="sanityBar"></i></div><b id="sanityValue">38</b></div>
+      </div>
+      <button id="settingsButton" class="settings-button" type="button">设置</button>
+      <button id="inventoryButton" class="inventory-button" type="button">随身物品 <span id="pillBadge" class="pill-badge hidden">蓝药</span></button>
+    </header>
+    <div class="objective"><small>当前目标</small><span id="objectiveText">从高处坠落，重新回到病床上……</span></div>
+    <div id="locationLabel" class="location-label">安岚医院 · 观察病房</div>
+    <div id="subtitle" class="subtitle hidden" aria-live="polite"><span id="subtitleSpeaker">詹姆斯</span><p id="subtitleText"></p><div class="subtitle-actions"><button id="subtitleNext" type="button">继续</button><button id="subtitleSkip" type="button">跳过</button></div></div>
+
+    <section id="startScreen" class="start-screen">
+      <p>CHAPTER 02 · 医院</p><h1>失序病房</h1><span>一段从坠落开始的记忆</span>
+      <button id="startButton" type="button">进入这一段</button>
+      <button id="restoreCheckpointStart" class="hidden" type="button">恢复上次检查点</button>
+      <small>鼠标点击场景热点 · 按住蓝环裂隙穿墙 · ESC 关闭窗口</small>
+    </section>
+    <section id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card"><button id="modalClose" class="modal-close" type="button" aria-label="关闭">×</button><p id="modalEyebrow" class="modal-eyebrow"></p><h2 id="modalTitle"></h2><div id="modalBody" class="modal-body"></div><div id="modalActions" class="modal-actions"></div></div>
+    </section>
+    <section id="collapseScreen" class="collapse-screen hidden" aria-live="assertive">
+      <div class="pulse-line"></div><p>意识中断</p><h2>病房的灯暗了下去。</h2><button id="continueMemoryButton" type="button">继续记忆</button><button id="replayButton" type="button">重新体验本段</button>
+    </section>
+  </main>
+  <main id="jinFollowup" class="jf-game hidden" aria-label="Jin 与医院后续章节">
+    <div id="jfScene" class="jf-scene">
+      <img id="jfSceneImage" class="jf-scene-image" alt="">
+      <div id="jfSceneTint" class="jf-scene-tint"></div>
+      <div id="jfLayers" class="jf-layers"></div>
+      <div id="jfHotspots" class="jf-hotspots"></div>
+      <div id="jfHeartFlash" class="jf-heart-flash"></div>
+      <div id="jfJumpFade" class="jf-jump-fade"></div>
+    </div>
+    <header class="jf-hud">
+      <div class="jf-brand">CHILDDREAM <span id="jfChapterLabel">Jin · 悲剧当晚</span></div>
+      <div class="jf-meters">
+        <div class="jf-meter"><span>体力</span><i><b id="jfStaminaBar"></b></i><strong id="jfStaminaValue">16</strong></div>
+        <div class="jf-meter"><span>精神</span><i><b id="jfSanityBar"></b></i><strong id="jfSanityValue">9</strong></div>
+        <div id="jfHeartMeter" class="jf-meter jf-heart-meter"><span>心率</span><i><b id="jfHeartBar"></b></i><strong id="jfHeartValue">66</strong></div>
+      </div>
+      <button id="jfSettingsButton" type="button">设置</button>
+      <button id="jfInventoryButton" type="button">随身物品 <span id="jfPillBadge" class="hidden">蓝药</span></button>
+    </header>
+    <div class="jf-objective"><small>当前目标</small><span id="jfObjective"></span></div>
+    <div id="jfLocation" class="jf-location"></div>
+    <div id="jfSubtitle" class="jf-subtitle hidden"><span id="jfSpeaker"></span><p id="jfSubtitleText"></p><div class="jf-subtitle-actions"><button id="jfSubtitleNext" type="button">继续</button><button id="jfSubtitleSkip" type="button">跳过</button></div></div>
+    <section id="jfModal" class="jf-modal hidden" role="dialog" aria-modal="true" aria-labelledby="jfModalTitle">
+      <div class="jf-modal-card"><button id="jfModalClose" class="jf-modal-close" type="button" aria-label="关闭">×</button><small id="jfModalEyebrow"></small><h2 id="jfModalTitle"></h2><div id="jfModalBody"></div><div id="jfModalActions"></div></div>
+    </section>
+    <section id="jfEnd" class="jf-end hidden" aria-live="polite"><div class="jf-end-mark">CHILDDREAM</div><p>挣脱 · 逃离</p><h2>窗外的夜色没有尽头。</h2><span id="jfCarryoverNote"></span><button id="jfReplay" type="button">重新体验这一段</button><button id="jfRestoreCheckpoint" class="hidden" type="button">回到检查点</button><button id="jfEndSettings" type="button">设置 · 存档</button></section>
+  </main>
+  <script src="hospital_revelation.js"></script>
+  <script src="jin_followup.js"></script>
+</body>
+</html>

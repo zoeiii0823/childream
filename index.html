@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHILDDREAM — 精神病院序章</title>
+  <link rel="stylesheet" href="style.css?v=20261206-clean-captions">
+  <link rel="stylesheet" href="first_stage_3d.css">
+  <link rel="stylesheet" href="phase2_3d.css">
+  <link rel="stylesheet" href="phase2.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="hospital_memory.css">
+  <link rel="stylesheet" href="jin_followup.css?v=20261206-shore-dialogue">
+  <link rel="stylesheet" href="chapter07.css?v=20261206-scene-2">
+  <link rel="stylesheet" href="shared_inventory.css?v=20261206-unified">
+  <link rel="stylesheet" href="chapter07_polish.css?v=20261206-look">
+</head>
+<body>
+  <div id="app">
+    <main id="menu" class="screen menu-screen">
+      <div class="menu-art" aria-hidden="true"><div class="window"></div><div class="window-cross"></div><div class="bed-shadow"></div></div>
+      <div class="menu-content">
+        <p class="eyebrow">一段醒来之后的记忆</p>
+        <h1>CHILDDREAM</h1>
+        <p class="subtitle">精神病院序章</p>
+        <nav class="menu-actions">
+          <button id="newGame">新游戏</button>
+          <button id="continueGame">继续游戏</button>
+          <button id="menuSettings">设置</button>
+          <button id="quitGame">退出</button>
+        </nav>
+      </div>
+      <p class="menu-footer">鼠标观察 · 左键交互 / 拖拽 · 右键检查或取消 · ESC 暂停</p>
+    </main>
+
+    <main id="game" class="screen hidden">
+      <div id="stage" aria-label="第一人称场景">
+        <div id="sceneArt"></div>
+        <div id="sceneHotspots"></div>
+        <div id="vignette"></div>
+        <div id="wakeBlur"></div>
+        <div id="lookBody" class="hidden"></div>
+        <div id="handsLayer"></div>
+        <div id="timePressure" class="hidden" aria-hidden="true"></div>
+        <div id="pillAnimation" class="hidden"></div>
+        <div id="armGuide" class="hidden" aria-live="polite"></div>
+        <div id="fadeLayer"></div>
+      </div>
+      <div id="lampFlash" class="lamp-flash" aria-hidden="true"></div>
+      <aside id="controlTutorial" class="hidden" aria-label="基础操作教学">
+        <div class="tutorial-heading"><span>基础操作</span><small>第一次醒来</small></div>
+        <p class="tutorial-interaction-hint"><span aria-hidden="true"></span>画面中出现虚线框的区域可以交互，点击或按提示拖动即可。</p>
+        <div class="tutorial-grid">
+          <div data-tutorial-step="look"><kbd>移动鼠标</kbd><p>转动视线，观察房间。</p><span class="tutorial-state">未完成</span></div>
+          <div data-tutorial-step="click"><kbd>左键点击</kbd><p>点击床铺或腕带进行观察。</p><span class="tutorial-state">未完成</span></div>
+          <div data-tutorial-step="drag"><kbd>按住 → 拖动 → 松开</kbd><p>按住画面下方的双手，拖动一段距离，松开后完成。</p><span class="tutorial-state">未完成</span></div>
+          <div class="tutorial-reference"><kbd>右键 / ESC</kbd><p>检查物品，或关闭当前界面。</p><span class="tutorial-state">操作参考</span></div>
+        </div>
+        <button id="closeControlTutorial" type="button" disabled>完成三项练习</button>
+      </aside>
+      <header id="hud">
+        <button id="statusButton" class="stat-group" type="button" aria-label="查看体力和精神状态">
+          <div class="stat"><span>体力</span><div class="meter"><i id="staminaFill"></i></div><strong id="staminaText">50</strong></div>
+          <div class="stat"><span>精神</span><div class="meter"><i id="sanityFill"></i></div><strong id="sanityText">50</strong></div>
+        </button>
+        <button id="dialogueButton" class="small-button">对话记录</button>
+        <button id="pauseButton" class="small-button">暂停</button>
+      </header>
+      <div id="objectivePanel"><span class="label">当前目标</span><span id="objectiveText"></span></div>
+      <div id="survivalClock" class="hidden" aria-label="剩余时间">
+        <div class="clock-heading"><span>值班钟</span><strong id="clockText">03:30</strong></div>
+        <div class="clock-track"><i id="clockFill"></i></div>
+      </div>
+      <div id="criticalStatusClock" class="hidden" aria-label="危险状态恢复倒计时">
+        <div class="clock-heading"><span>危险状态 · 请尽快恢复</span><strong id="criticalClockText">03:30</strong></div>
+        <div class="clock-track"><i id="criticalClockFill"></i></div>
+      </div>
+      <div id="interactionHint" class="hidden"></div>
+      <div id="subtitleBox" class="hidden"><span id="speaker"></span><span id="subtitleText"></span></div>
+      <div id="bottomBar">
+        <section id="inventoryDock" aria-label="物品与线索收纳">
+          <button id="inventoryButton" class="inventory-dock-title" type="button" title="打开物品与线索整理界面">物品 / 线索 <span id="inventoryCount">0</span></button>
+          <div id="inventoryQuickbar" aria-label="随身物品格子"></div>
+        </section>
+        <span id="locationName"></span>
+      </div>
+      <div id="saveToast" class="hidden">已自动存档</div>
+      <div id="computerScreen" class="hidden"></div>
+      <div id="homeChoice" class="hidden" aria-label="回应 Jenny"></div>
+      <section id="doctorConversation" class="hidden" aria-label="与 RUM 医生交谈">
+        <div id="doctorConversationPortrait" aria-hidden="true"></div>
+        <div class="doctor-id-card"><strong>RUM</strong><span>安岚医院 · 精神科</span><small>STAFF ID: 04721　其他记录：？？？</small></div>
+        <div class="doctor-dialogue-box">
+          <span class="doctor-speaker">RUM 医生</span>
+          <p id="doctorConversationText"></p>
+          <button id="doctorConversationNext" type="button">继续</button>
+          <small>点击继续推进对话 · ESC 暂时退出</small>
+        </div>
+      </section>
+      <section id="characterDialogue" class="hidden" aria-label="人物对话">
+        <div id="characterDialoguePortrait" aria-hidden="true"></div>
+        <div class="character-dialogue-box">
+          <span id="characterDialogueSpeaker" class="character-dialogue-speaker"></span>
+          <p id="characterDialogueText"></p>
+          <button id="characterDialogueNext" type="button">继续</button>
+          <small id="characterDialogueHint">点击继续 · 对话会自动推进</small>
+        </div>
+      </section>
+    </main>
+
+    <main id="jinFollowup" class="jf-game hidden" aria-label="Jin 与医院后续章节">
+      <div id="jfScene" class="jf-scene">
+        <img id="jfSceneImage" class="jf-scene-image" alt="">
+        <div id="jfSceneTint" class="jf-scene-tint"></div><div id="jfLayers" class="jf-layers"></div><div id="jfHotspots" class="jf-hotspots"></div><div id="jfHeartFlash" class="jf-heart-flash"></div><div id="jfJumpFade" class="jf-jump-fade"></div>
+      </div>
+      <img id="jfDialoguePortrait" class="jf-dialogue-portrait hidden" src="" alt="">
+      <header class="jf-hud"><div class="jf-meters"><div class="jf-meter"><span>体力</span><i><b id="jfStaminaBar"></b></i><strong id="jfStaminaValue">16</strong></div><div class="jf-meter"><span>精神</span><i><b id="jfSanityBar"></b></i><strong id="jfSanityValue">9</strong></div><div id="jfHeartMeter" class="jf-meter jf-heart-meter"><span>心率</span><i><b id="jfHeartBar"></b></i><strong id="jfHeartValue">66</strong></div></div><button id="jfDialogueButton" type="button">对话记录</button><button id="jfSettingsButton" type="button">暂停</button></header>
+      <div class="jf-objective"><small>当前目标</small><span id="jfObjective"></span><b id="jfMazeCriticalClock" class="jf-maze-critical-clock hidden" aria-live="polite"></b></div><div class="jf-bottom-bar"><div class="jf-inventory-dock"><button id="jfInventoryButton" type="button">物品 / 线索 <span id="jfPillBadge" class="hidden">蓝药</span></button><div id="jfInventoryQuickbar" class="jf-inventory-quickbar" aria-label="随身物品快捷栏"></div></div><div class="jf-scene-label"><span id="jfChapterLabel">Jin · 悲剧当晚</span><span id="jfLocation" class="jf-location"></span></div></div>
+      <div id="jfSubtitle" class="jf-subtitle hidden"><span id="jfSpeaker"></span><p id="jfSubtitleText"></p><div id="jfSubtitleChoices" class="jf-subtitle-choices hidden"><button type="button" data-jf-action="final-go">走过去</button><button type="button" data-jf-action="final-stay">不过去</button></div><div class="jf-subtitle-actions"><button id="jfSubtitleNext" type="button">继续</button><button id="jfSubtitleSkip" type="button">跳过</button></div></div>
+      <div id="jfFinalFade" class="jf-final-fade" aria-hidden="true"></div>
+      <section id="jfModal" class="jf-modal hidden" role="dialog" aria-modal="true" aria-labelledby="jfModalTitle"><div class="jf-modal-card"><button id="jfModalClose" class="jf-modal-close" type="button" aria-label="关闭">×</button><small id="jfModalEyebrow"></small><h2 id="jfModalTitle"></h2><div id="jfModalBody"></div><div id="jfModalActions" class="jf-modal-actions"></div></div></section>
+      <section id="jfEnd" class="jf-end hidden" aria-live="polite"><div id="jfEndVisual" class="jf-end-visual hidden"><img id="jfEndImage" src="" alt=""><img id="jfEndDreamFamily" class="hidden" src="assets/3d_home/fjord-jin-barn-shore.png" alt="Jin 与 Barn 在海边"><div id="jfEndNews" class="jf-end-news hidden"><small>安岚晚间新闻 · 特别报道</small><strong>知名股票交易员 James 坠亡</strong><p>James 破产后的财务危机导致妻子死亡，儿子的教育信托基金也被清空。院方称他意识模糊时从医院高处坠落身亡，事件仍在调查。</p><span>一段关于梦样状态与现实悲剧的记录</span></div></div><div class="jf-end-mark">CHILDDREAM</div><p id="jfEndKicker">挣脱 · 逃离</p><h2 id="jfEndTitle">窗外的夜色没有尽头。</h2><span id="jfCarryoverNote"></span><div class="jf-end-actions"><button id="jfEndMainMenu" type="button">回到主菜单</button></div></section>
+    </main>
+
+    <main id="chapter07" class="c07 hidden" aria-label="第七章：折叠的记忆">
+      <div class="c07-world"><img id="c07SceneImage" class="c07-scene" alt=""><img id="c07Fusion" class="c07-fusion" alt="" aria-hidden="true"><div id="c07Portal" class="c07-portal hidden"><img id="c07PortalImage" alt=""><button id="c07PortalAction" type="button" aria-label="查看嵌在画面中的下一层场景"></button></div><div id="c07Hotspots" class="c07-hotspots"></div></div>
+      <div class="c07-shade"></div>
+      <div id="c07Octopus" class="c07-octopus hidden" aria-hidden="true"><img src="assets/3d_maze/chapter07-blue-ring-octopus-v1.png" alt=""></div>
+      <div id="c07Death" class="c07-death hidden" aria-hidden="true"><img src="assets/3d_maze/chapter07-failure-fall-v1.png" alt=""><span id="c07DeathCaption">记忆从高处坠落</span><div class="c07-failure-black"><p id="c07FailureLine"></p></div></div>
+      <div id="c07Report" class="c07-report hidden"><div class="c07-report-paper">
+        <small>安岚地方报 · 社会新闻</small><h2>一家人未能成行的北境之旅</h2>
+        <p>本报讯　安岚市一户家庭近日发生资金转移及突发疾病事件。根据记者取得的证券交易记录，James H. 名下账户出现重大亏损；银行回执显示，其子 Barn 名下教育信托账户随后发生转出，款项进入 James 的交易账户。</p>
+        <p>医院记录显示，James 的妻子 Jin 此后出现急性心脏症状并接受抢救，最终不幸去世。相关急救药物未能及时取得。事发后，James 因意识状态异常入院接受观察。</p>
+        <div class="c07-report-photo"><img src="assets/3d_home/final-fjord-shore-v1.png" alt="北境峡湾海岸资料图片"><img src="assets/3d_home/james-seated-panic-v1.png" alt="照片中抱头坐着的 James"></div>
+        <small>资料图片：北境峡湾，系这家人原定的旅行目的地。旅行最终未能成行。</small>
+      </div></div>
+      <header class="c07-hud"><div class="c07-meters"><div>体力 <meter id="c07StaminaBar" min="0" max="100" value="25"></meter><b id="c07Stamina">25</b></div><div>精神 <meter id="c07SanityBar" min="0" max="100" value="25"></meter><b id="c07Sanity">25</b></div></div><button id="c07Pause" type="button">暂停</button></header>
+      <aside id="c07Countdown" class="c07-countdown hidden" aria-live="polite"></aside>
+      <div class="c07-objective"><small>当前目标 · <span id="c07Room"></span></small><p id="c07Objective"></p><span id="c07EvidenceCount"></span></div>
+      <img id="c07Hands" class="c07-hands" src="assets/3d_home/james-wedding-hands.png" alt="画面下方的双手，可放入八爪指南针">
+      <div class="c07-bottom"><div class="c07-inventory-dock"><button id="c07Inventory" type="button">物品 / 线索</button><div id="c07Quickbar" class="c07-quickbar"></div></div><p id="c07Message" class="c07-message" aria-live="polite"></p></div>
+      <div id="c07Actions" class="c07-actions hidden" aria-hidden="true"></div>
+      <div id="c07Modal" class="c07-modal hidden" role="dialog" aria-modal="true"><div class="c07-modal-card"><button id="c07ModalClose" type="button" aria-label="关闭">×</button><small id="c07ModalEyebrow"></small><h2 id="c07ModalTitle"></h2><div id="c07ModalBody"></div><div id="c07ModalActions" class="c07-modal-actions"></div></div></div>
+      <div id="c07Transition" class="c07-transition hidden" aria-hidden="true"><img id="c07TransitionImage" src="assets/3d_home/living-base.png" alt=""></div>
+    </main>
+
+    <div id="modalBackdrop" class="hidden"></div>
+    <section id="pauseModal" class="modal hidden" aria-label="暂停菜单">
+      <h2>暂停</h2><button id="resumeButton">继续游戏</button><button id="pauseSettings">设置</button><button id="backToMenu">返回主菜单</button>
+    </section>
+    <section id="settingsModal" class="modal wide hidden" aria-label="游戏设置">
+      <h2>设置</h2>
+      <div class="settings-grid">
+        <label>主音量 <input id="masterVolume" type="range" min="0" max="100"></label>
+        <label>音乐音量 <input id="musicVolume" type="range" min="0" max="100"></label>
+        <label>音效音量 <input id="sfxVolume" type="range" min="0" max="100"></label>
+        <label>字幕 <input id="subtitlesSetting" type="checkbox"></label>
+        <label>字幕速度 <input id="subtitleSpeed" type="range" min="1" max="5"></label>
+        <label>全屏 <input id="fullscreenSetting" type="checkbox"></label>
+        <label>鼠标灵敏度 <input id="sensitivity" type="range" min="1" max="10"></label>
+        <label>画面抖动 <input id="shakeSetting" type="checkbox"></label>
+        <label>交互提示 <input id="hintsSetting" type="checkbox"></label>
+      </div>
+      <div class="modal-actions"><button id="resetSettings">恢复默认</button><button id="restoreSaveButton">回调存档</button><button id="closeSettings">返回</button></div>
+    </section>
+    <section id="inventoryModal" class="modal wide hidden" aria-label="物品与线索">
+      <h2>收纳与线索</h2><div id="inventoryItems"></div><p id="inventoryHelp" class="quiet">补给与药瓶可点击直接使用，也可以拖向身体；拿到钥匙后点击中层抽屉即可开锁。右键检查物品。</p><button id="closeInventory">关闭</button>
+    </section>
+    <section id="inspectModal" class="modal wide hidden" aria-label="物品检查">
+      <h2 id="inspectTitle"></h2><div id="inspectArt"></div><p id="inspectText"></p><p class="quiet">按住并左右拖动以翻转物品 · 右键或 ESC 关闭</p><button id="closeInspect">放回</button>
+    </section>
+    <section id="documentModal" class="modal document hidden" aria-label="病例阅读">
+      <div class="document-top"><span>检查室 · 档案纸页</span><button id="closeDocument" class="plain-button">合上 ×</button></div>
+      <div id="documentPage"></div>
+      <div class="page-controls"><button id="prevPage">上一页</button><span id="pageCounter"></span><button id="nextPage">下一页 <span class="quiet">（拖动页角）</span></button></div>
+    </section>
+    <section id="dialogueModal" class="modal wide hidden" aria-label="对话记录">
+      <h2>对话记录</h2><div id="dialogueHistory"></div><button id="closeDialogue">关闭</button>
+    </section>
+    <section id="doctorModal" class="modal wide hidden" aria-label="医生资料">
+      <div class="doctor-file-head"><span>安岚医院 · 人员档案</span><span>ANLAN / STAFF RECORD</span></div>
+      <div class="doctor-file-title"><div><small>精神科 · 观察病房</small><h2>医师资料</h2></div><span class="doctor-file-stamp">内部<br>留存</span></div>
+      <div class="doctor-dossier">
+        <div class="doctor-photo-frame"><div id="doctorPortrait"></div><span>档案照片 · RUM</span><i>安岚医院</i></div>
+        <div class="doctor-record-card"><div class="doctor-record-heading"><strong>人员登记表</strong><span>NO. 04721</span></div><div class="profile-lines">
+          <p><strong>姓名</strong><span>RUM</span></p>
+          <p><strong>医院</strong><span>安岚医院</span></p>
+          <p><strong>科室</strong><span>精神科 · 观察病房</span></p>
+          <p><strong>负责</strong><span>日常观察、基础检查与用药说明</span></p>
+          <p><strong>STAFF ID</strong><span>04721</span></p>
+          <p class="doctor-redacted-row"><strong>其他记录</strong><span>？？？</span></p>
+        </div><div class="doctor-record-foot"><span>资料由夜班档案室归档</span><span>ANLAN · PSYCHIATRY</span></div></div>
+      </div>
+      <button id="closeDoctor">放回档案</button>
+    </section>
+    <section id="statusModal" class="modal wide hidden" aria-label="身体状态"><h2>状态</h2><div id="statusDetails"></div><button id="closeStatus">关闭</button></section>
+    <section id="officeDocumentModal" class="modal document hidden" aria-label="办公室资料"><div class="document-top"><span id="officeDocumentTitle"></span><button id="closeOfficeDocument" class="plain-button">合上 ×</button></div><div id="officeDocumentBody"></div><div id="officeDocumentControls"></div></section>
+    <section id="saveArchiveModal" class="modal wide hidden" aria-label="回调存档"><h2>回调存档</h2><p class="quiet">选择一个已保存节点，从该处继续。</p><div id="saveArchiveList"></div><button id="closeSaveArchive">返回</button></section>
+    <section id="deathModal" class="modal wide hidden" aria-label="恢复界面">
+      <h2>意识中断</h2><p>从最近的检查点重新开始。</p><button id="deathRecover">返回检查点</button>
+    </section>
+    <div id="endingAnimation" class="hidden" aria-label="剧情过场"></div>
+  </div>
+  <script src="body_art.js"></script>
+  <script src="hall_art.js"></script>
+  <script src="first_stage_3d.js"></script>
+  <script src="game.js"></script>
+  <script src="office_art.js"></script>
+  <script src="phase2_rules.js"></script>
+  <script src="phase2_3d.js"></script>
+  <script src="phase2.js?v=20261206-scene-2"></script>
+  <script src="phase2_computer.js"></script>
+  <script src="phase2_endings.js"></script>
+  <script src="home_art.js"></script>
+  <script src="home.js"></script>
+  <script src="hospital_memory.js"></script>
+  <script src="chapter07.js?v=20261206-scene-2"></script>
+  <script src="jin_followup.js?v=20261206-scene-2"></script>
+</body>
+</html>

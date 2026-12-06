@@ -1,0 +1,252 @@
+/* 第一阶段预渲染 3D 美术层。所有交互仍由原热点与状态机负责。 */
+.scene3d,
+.scene3d-fallback,
+.scene3d-underlay,
+.scene3d-plate,
+.scene3d-grain{
+  position:absolute;
+  inset:0;
+}
+
+.scene3d{
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 36%,#65776f 0,#425651 58%,#293b38 100%);
+  pointer-events:none;
+}
+
+.scene3d-fallback{
+  z-index:0;
+  opacity:0;
+  visibility:hidden;
+}
+
+.scene3d-fallback>svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+.scene3d-underlay{
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:1;
+  user-select:none;
+}
+
+.scene3d-plate{
+  z-index:2;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  user-select:none;
+  transition:opacity .18s ease;
+}
+
+.scene3d.is-loaded .scene3d-plate{opacity:1}
+.scene3d:not(.is-fallback) .scene3d-fallback .legacy-doctor{opacity:0;visibility:hidden}
+.scene3d.is-fallback .scene3d-plate,.scene3d.is-fallback .scene3d-underlay{display:none}
+.scene3d.is-fallback .scene3d-fallback{opacity:1;visibility:visible}
+
+.scene3d-foreground,
+.scene3d-sign{
+  position:absolute;
+  z-index:3;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .25s ease .12s;
+}
+
+.scene3d.is-loaded .scene3d-foreground,
+.scene3d.is-loaded .scene3d-sign{opacity:1}
+
+.scene3d-grain{
+  z-index:4;
+  opacity:.11;
+  pointer-events:none;
+  mix-blend-mode:soft-light;
+  background-image:repeating-linear-gradient(115deg,#d6d0ba0a 0,#d6d0ba0a 1px,#111a1708 1px,#111a1708 3px);
+}
+
+.scene3d-doctor{
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 14px 15px #10151391) saturate(.84) contrast(.96);
+}
+
+.scene3d-doctor--ward{left:66%;bottom:10%;width:24%;height:74%}
+.scene3d-doctor--ward-follow{left:75%;bottom:15%;width:18%;height:61%}
+.scene3d-doctor--hall-west{left:47%;bottom:20%;width:20%;height:64%}
+.scene3d-doctor--hall-exam{left:58%;bottom:16%;width:20%;height:67%}
+.scene3d-doctor--exam{left:29%;bottom:13%;width:21%;height:69%}
+.scene3d-doctor--exam-check{left:15%;bottom:15%;width:21%;height:67%}
+
+.scene3d-sign{
+  padding:.45em .8em;
+  color:#2d3835;
+  background:#d5cfbded;
+  border:1px solid #636b63;
+  box-shadow:3px 4px 0 #1b252398;
+  font-size:clamp(12px,1.15vw,19px);
+  letter-spacing:.08em;
+}
+
+.scene3d-sign--ward{left:84%;top:11%;transform:rotate(-.8deg)}
+.scene3d-sign--ward-hall{left:6%;top:13%;transform:rotate(.6deg)}
+.scene3d-sign--exam{left:79%;top:11%;transform:rotate(-.5deg)}
+
+.scene3d-pill-tray{
+  left:59.5%;
+  top:61%;
+  width:10.2%;
+  height:7.5%;
+  border:2px solid #a9aa9d;
+  border-radius:50%;
+  background:linear-gradient(170deg,#d0d0c2,#747e77 68%,#444f4b);
+  box-shadow:0 7px 12px #121a1878,inset 0 2px 3px #f1ebd2a3;
+  transform:perspective(280px) rotateX(57deg) rotateZ(-2deg);
+}
+
+.scene3d-pill-tray img{
+  position:absolute;
+  top:8%;
+  width:35%;
+  height:84%;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 4px #161b1a99);
+}
+
+.scene3d-pill-tray .red{left:7%;transform:rotate(-13deg)}
+.scene3d-pill-tray .blue{right:7%;transform:rotate(13deg)}
+
+.scene3d-open-drawer{
+  left:7.3%;
+  top:41.4%;
+  width:15.2%;
+  height:10.5%;
+  border:2px solid #49514b;
+  background:linear-gradient(175deg,#26322f 0 28%,#8b8c80 30% 100%);
+  box-shadow:0 16px 15px #1118178a,inset 0 3px 0 #b5b09c;
+  transform:perspective(350px) rotateX(-33deg);
+}
+
+.hands3d,
+.body3d{pointer-events:none;user-select:none}
+
+#handsLayer .hands3d{
+  position:absolute;
+  left:50%;
+  bottom:-9%;
+  width:min(48vw,590px);
+  transform:translateX(-50%);
+  transform-origin:50% 85%;
+  filter:drop-shadow(0 10px 13px #0d15158a) saturate(.82);
+  transition:transform .5s ease;
+}
+
+#handsLayer .hands3d img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+#handsLayer.raised .hands3d{transform:translateX(-50%) translateY(-18vh) scale(1.15)}
+
+#lookBody .body3d{
+  width:min(76vw,840px);
+  height:52%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  filter:drop-shadow(0 15px 18px #0e17169e) saturate(.78);
+}
+
+#lookBody .body3d img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+}
+
+#pillAnimation .hands3d{
+  position:relative;
+  width:min(88vw,990px);
+  max-height:86%;
+  transform-origin:50% 72%;
+  animation:takePill 4.4s ease-in-out forwards;
+  filter:drop-shadow(0 16px 19px #07100fa8) saturate(.86);
+}
+
+#pillAnimation .hands3d img{display:block;width:100%;height:auto}
+
+.hands3d-pill{
+  position:absolute;
+  left:50%;
+  top:48%;
+  width:78px!important;
+  height:auto!important;
+  transform:translate(-50%,-50%) rotate(12deg);
+  filter:drop-shadow(0 4px 6px #101615a8);
+}
+
+#inspectArt .inspection3d{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+#inspectArt .inspection3d .hands3d,
+#inspectArt .inspection3d .body3d{
+  position:relative;
+  width:88%;
+  height:92%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#inspectArt .inspection3d img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  transition:transform .15s ease;
+}
+
+.doctor3d-portrait{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 8%;
+  transform:scale(1.12);
+  transform-origin:center 18%;
+  filter:contrast(.96) saturate(.74) drop-shadow(0 18px 24px #060c0bc2);
+}
+
+.menu-screen{
+  background:#1a2423 url("assets/3d_prologue/ward-base.png") center/cover no-repeat;
+}
+
+.menu-screen:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#101a19e8 0,#17211fc9 34%,#17211f4f 72%,#0e1716a6 100%);
+}
+
+.menu-art{display:none}
+.menu-content,.menu-footer{z-index:2}
+
+@media(max-width:760px){
+  #handsLayer .hands3d{width:min(70vw,570px);bottom:-4%}
+  #lookBody .body3d{width:92vw;height:48%}
+  .scene3d-doctor--ward{left:61%;width:30%}
+  .scene3d-doctor--exam{left:25%;width:27%}
+  .scene3d-sign{font-size:11px}
+}

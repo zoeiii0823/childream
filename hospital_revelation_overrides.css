@@ -1,0 +1,29 @@
+.scene--hall .hotspot--clock{left:75%;top:14%;width:9%;height:18%}
+.clock-prop{position:absolute;z-index:2;left:76%;top:15%;width:7.5vw;height:7.5vw;max-width:74px;max-height:74px;min-width:48px;min-height:48px;border:3px solid #77827a;border-radius:50%;background:radial-gradient(circle,#b8b8a4 0,#505a51 68%,#202a26 70%);box-shadow:0 3px 13px #050a09aa;pointer-events:none}
+.clock-prop:before,.clock-prop:after{position:absolute;left:calc(50% - 4px);top:6px;color:#1a211d;font:bold 9px sans-serif}
+.clock-prop:before{content:"12"}.clock-prop:after{content:"6";top:auto;bottom:5px;left:calc(50% - 2px)}
+.clock-prop b,.clock-prop i{position:absolute;left:50%;bottom:50%;width:2px;height:28%;background:#2a322e;transform-origin:50% 100%;transform:rotate(35deg)}
+.clock-prop i{height:39%;background:#33423b;transform:rotate(118deg)}
+.scene--ward .apple-prop{position:absolute;z-index:2;left:72.6%;top:48%;width:25px;height:22px;border-radius:48% 48% 45% 45%;background:radial-gradient(circle at 35% 25%,#f4ba79,#a74733 58%,#572c29);box-shadow:0 5px 10px #111a1b9c;transform:rotate(-12deg);pointer-events:none}
+.scene--ward .apple-prop:after{content:"";position:absolute;top:-6px;left:52%;width:9px;height:7px;border-radius:100% 0 100% 0;background:#80916a;transform:rotate(22deg)}
+.scene--ward .blue-pill-prop{position:absolute;z-index:2;left:72%;top:59%;width:27px;height:12px;border:1px solid #c8e9ed;border-radius:8px;background:linear-gradient(90deg,#dceff0 0 48%,#4790a7 49%);box-shadow:0 0 13px #6fd3e6;transform:rotate(-18deg);pointer-events:none}
+.quiet-note{color:#aeb8ad!important;font-size:12px!important}.error-note{color:#e2aa9b!important;font-size:12px!important;text-align:center}
+.computer .keypad button{width:48px;height:39px;border:1px solid #87968b;background:#41564e;color:#f1f0e7;font-size:14px}
+.computer .keypad .code-display{color:#485f54;border-color:#718276}.computer #patientQuery{letter-spacing:normal}
+.scene--lamp-off:before{content:"";position:absolute;z-index:2;left:78%;top:31%;width:15%;height:22%;background:#09100ed1;box-shadow:0 0 22px #07100ecc;pointer-events:none;transition:opacity .3s}
+.scene--lamp-off:after{content:"";position:absolute;z-index:2;left:68.5%;top:43%;width:7%;height:10%;background:radial-gradient(ellipse,#b4eee8a6 0,#70afa64f 38%,transparent 72%);mix-blend-mode:screen;filter:blur(3px);pointer-events:none}
+.clock-workbench{display:grid;place-items:center;padding:5px 0}
+.clock-face{width:min(220px,56vw);height:auto;aspect-ratio:1;border:2px solid #bdc3b1a8;background:repeating-conic-gradient(from -1deg,#b9c1b0b0 0deg .45deg,transparent .45deg 6deg),radial-gradient(circle,#59655a 0,#29332e 72%,#18211d 73%);box-shadow:inset 0 0 22px #101614,0 0 18px #050a0888;touch-action:none}
+.clock-face:before,.clock-face:after{content:none}
+.clock-mirror-axis{position:absolute;z-index:1;left:50%;top:8%;height:84%;border-left:1px dashed #d5d1b365;pointer-events:none}
+.clock-number{position:absolute;z-index:2;transform:translate(-50%,-50%);font:12px "Noto Serif SC",serif;color:#e3deca;pointer-events:none}
+.clock-hand{position:absolute;z-index:3;left:calc(50% - 11px);bottom:50%;width:22px;height:49px;margin:0;padding:0;border:0;border-radius:0;background:transparent;transform-origin:50% 100%;cursor:grab;touch-action:none}
+.clock-hand:before{content:"";position:absolute;left:calc(50% - 1.5px);bottom:0;width:3px;height:100%;border-radius:4px;background:#d6c49e;box-shadow:0 0 4px #101614}
+.clock-hand:after{content:"";position:absolute;left:calc(50% - 5px);top:-3px;width:10px;height:10px;border:1px solid #e0d2b5;border-radius:50%;background:#aa956f;box-shadow:0 0 5px #171d18}
+.clock-hand.minute{height:77px;background:transparent}
+.clock-hand.minute:before{background:#a7c2be;width:2px;left:calc(50% - 1px)}
+.clock-hand.minute:after{border-color:#d0e2dc;background:#709a97}
+.clock-hand.is-dragging{cursor:grabbing;filter:drop-shadow(0 0 5px #bbd9d2)}
+.clock-center{z-index:4}
+.clock-feedback{min-height:25px;margin:4px 0 0!important;text-align:center;color:#c9c7b9;font-size:12px!important}
+@media(max-width:680px){.clock-face{width:min(200px,58vw)}.clock-number{font-size:10px}.clock-hand.minute{height:69px}}

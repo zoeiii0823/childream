@@ -1,0 +1,22 @@
+/* 第二阶段医院 3D 美术层：贴图成功淡入，原 SVG 继续作为加载失败回退。 */
+.phase2-3d,.phase2-3d-fallback,.phase2-3d-underlay,.phase2-3d-plate,.phase2-3d-grain{position:absolute;inset:0}
+.phase2-3d{overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#65776f 0,#425651 58%,#293b38 100%);pointer-events:none}
+.phase2-3d-fallback{z-index:0;opacity:0;visibility:hidden}
+.phase2-3d-fallback>svg{display:block;width:100%;height:100%}
+.phase2-3d-underlay{z-index:1;width:100%;height:100%;object-fit:cover;opacity:1;user-select:none}
+.phase2-3d-plate{z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;user-select:none;transition:opacity .24s ease-out}
+.phase2-3d.is-loaded .phase2-3d-plate{opacity:1}
+.phase2-3d.is-fallback .phase2-3d-plate,.phase2-3d.is-fallback .phase2-3d-underlay{display:none}
+.phase2-3d.is-fallback .phase2-3d-fallback{opacity:1;visibility:visible}
+.phase2-3d-grain{z-index:4;pointer-events:none;opacity:.1;mix-blend-mode:soft-light;background-image:repeating-linear-gradient(115deg,#d6d0ba0a 0,#d6d0ba0a 1px,#111a1708 1px,#111a1708 3px)}
+.phase2-3d-pen-open,.phase2-3d-lamp-off,.phase2-3d-monitor-on{position:absolute;z-index:2;opacity:0;transition:opacity .18s ease .05s;pointer-events:none}
+.phase2-3d.is-loaded .phase2-3d-pen-open,.phase2-3d.is-loaded .phase2-3d-lamp-off,.phase2-3d.is-loaded .phase2-3d-monitor-on{opacity:1}
+.phase2-3d-octopus-reveal{position:absolute;z-index:3;left:46%;top:17%;width:25%;height:39%;opacity:0;transform:scale(.88) translateY(7px);filter:drop-shadow(0 0 12px #20c5edaa);mix-blend-mode:screen;pointer-events:none;transition:opacity .45s ease,transform .7s ease}
+.phase2-3d-octopus-reveal svg{display:block;width:100%;height:100%;overflow:visible}
+.phase2-3d.is-loaded .phase2-3d-octopus-reveal,.phase2-3d.is-fallback .phase2-3d-octopus-reveal{opacity:.9;transform:scale(1) translateY(0);animation:blueRingOctopusPulse 3.4s ease-in-out infinite}
+@keyframes blueRingOctopusPulse{0%,100%{filter:drop-shadow(0 0 9px #20c5ed86);opacity:.7}50%{filter:drop-shadow(0 0 20px #38e4ffcc);opacity:1}}
+.phase2-3d-pen-open{left:84.5%;top:65.1%;width:11%;height:5.2%;border:2px solid #6b5946;background:linear-gradient(160deg,#b7ad91,#6c5845);box-shadow:0 5px 7px #1119159c;transform:rotate(3deg)}
+.phase2-3d-pen-open:after{content:"";position:absolute;left:14%;top:24%;width:72%;height:2px;background:#494438;box-shadow:0 7px 0 #758174,0 14px 0 #b6a276;transform:rotate(-7deg)}
+.phase2-3d-lamp-off{left:73%;top:30%;width:23%;height:43%;background:radial-gradient(ellipse at 52% 34%,#10171503 0,#17211b00 31%,#111b1680 100%);mix-blend-mode:multiply}
+.phase2-3d-monitor-on{left:67.7%;top:44.7%;width:7.1%;height:10.6%;border:1px solid #5d7068;background:radial-gradient(ellipse at 48% 44%,#b9eee5 0,#628f89 47%,#294c48 100%);box-shadow:inset 0 0 13px #b6ebe3aa,0 0 11px #70b2a778;clip-path:polygon(7% 0,93% 0,100% 8%,100% 91%,91% 100%,9% 100%,0 91%,0 8%);border-radius:7%}
+#handsLayer .phase2-hands3d img.phase2-hand-key{position:absolute;left:56%;top:37%;width:18%;height:auto;transform:rotate(-27deg);filter:drop-shadow(0 4px 5px #0d1515a8)}

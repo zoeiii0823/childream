@@ -1,0 +1,83 @@
+/* 新医院章节使用现有 HUD、背包与弹窗，仅替换场景层。 */
+#stage.hospital-memory-stage{background:#101918;overflow:hidden}
+.hospital-memory-scene{position:absolute;inset:0;overflow:hidden;background:#17221f}
+.hospital-memory-scene>img:not(.hospital-memory-apple){width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.65) contrast(1.05) brightness(.84);transform:scale(1.012);transition:filter .6s,transform .8s}
+.hospital-memory-tint{position:absolute;inset:0;background:linear-gradient(180deg,#07100f83 0%,transparent 30%,transparent 66%,#07100fb8);pointer-events:none}
+.hospital-memory-scene--hall>img:not(.hospital-memory-apple){filter:saturate(.5) hue-rotate(10deg) brightness(.79)}
+.hospital-memory-low-sanity .hospital-memory-scene>img:not(.hospital-memory-apple){filter:saturate(.28) hue-rotate(155deg) brightness(.73);transform:scale(1.035)}
+.hospital-memory-mist{position:absolute;inset:0;background:linear-gradient(90deg,transparent 22%,#0d5c7554 50%,transparent 76%);mix-blend-mode:screen;animation:hmMist 8s ease-in-out infinite alternate;pointer-events:none}
+.hospital-memory-ring{position:absolute;left:48%;top:31%;color:#81e2ec;font:92px/1 Georgia,serif;opacity:0;text-shadow:0 0 20px #54c8df;transform:scale(.72);transition:.45s;pointer-events:none}
+.hospital-memory-low-sanity .hospital-memory-ring{opacity:.8;transform:scale(1);animation:hmRing 1.8s ease-in-out infinite}
+.hospital-memory-scene>.hospital-memory-apple{position:absolute;z-index:2;left:71.3%;top:40.8%;width:clamp(58px,4.6vw,78px);height:auto;object-fit:contain;filter:drop-shadow(0 7px 6px #111a1b9c) saturate(.83) brightness(.89);transform:rotate(-5deg);transform-origin:50% 94%;pointer-events:none}
+.hm-wall-clock{position:absolute;z-index:2;left:74%;top:4.2%;width:clamp(88px,7.5vw,148px);aspect-ratio:1;filter:drop-shadow(4px 8px 9px #050a09c9);transform:rotate(-3deg);pointer-events:none}
+#sceneArt .hm-wall-clock svg{display:block;width:100%;height:100%;overflow:visible;transform:none;transition:none}
+.hm-wall-clock-ticks .major{stroke:#303a35;stroke-width:2.7;stroke-linecap:round}
+.hm-wall-clock-ticks .minor{stroke:#4d584f;stroke-width:1.25;stroke-linecap:round}
+.hm-wall-clock-numbers{fill:#e2dbc3;font:600 12px Georgia,"Times New Roman",serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#38423b;stroke-width:.8px}
+.hm-wall-clock-hour{fill:#303a35;stroke:#c3b995;stroke-width:1.5;stroke-linejoin:round}
+.hm-wall-clock-minute{fill:#36433e;stroke:#c8c4ad;stroke-width:1.35;stroke-linejoin:round}
+.hm-wall-clock-second{fill:#914f48;stroke:#492e2d;stroke-width:.7;stroke-linejoin:round}
+.hm-wall-clock-tag{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:2px 5px;background:#18211fbd;border:1px solid #b0a99377;color:#d2cbb4;font-size:clamp(7px,.55vw,9px);letter-spacing:.08em;white-space:nowrap;text-shadow:0 1px 2px #101614}
+.hospital-memory-pill{position:absolute;left:71.6%;top:58.5%;width:29px;height:13px;border:1px solid #c8e9ed;border-radius:8px;background:linear-gradient(90deg,#dceff0 0 48%,#4790a7 49%);box-shadow:0 0 13px #6fd3e6;transform:rotate(-18deg);pointer-events:none}
+#stage.hospital-memory-lamp-off .hospital-memory-scene--office:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 44%,#74bdb356,transparent 17%),#02060669;pointer-events:none}
+#stage.hospital-memory-fall .hospital-memory-scene{animation:hmFall 1.55s cubic-bezier(.25,.05,.3,.98) both}
+.hospital-memory-stage #handsLayer .hands3d{position:absolute;left:50%;bottom:-7%;width:min(34vw,480px);transform:translateX(-50%);transform-origin:50% 85%;filter:drop-shadow(0 10px 13px #0d15158a) saturate(.82);opacity:.94}
+.hospital-memory-stage #handsLayer .hands3d img{display:block;width:100%;height:auto}
+.hm-clock{position:relative;width:min(208px,56vw);aspect-ratio:1;margin:18px auto;border:4px solid #5e6860;border-radius:50%;background:radial-gradient(circle at 43% 35%,#c1c0af,#80867a 54%,#252f2b 100%);box-shadow:0 0 0 2px #252f2b,0 4px 0 #131b19,0 8px 13px #10161462,inset 0 0 0 2px #d7d1bc7a,inset 0 0 22px #101614;touch-action:none;isolation:isolate}
+.hm-clock:before{content:"";position:absolute;inset:5px;border:1px solid #dfdbc3a1;border-radius:50%;pointer-events:none}
+.hm-clock-tick{position:absolute;z-index:2;width:1px;height:5px;background:#e5dfc7a8;box-shadow:0 0 2px #1116;pointer-events:none}
+.hm-clock-tick.major{width:2px;height:8px;background:#e7e0c9}
+.hm-clock-mirror-axis{position:absolute;z-index:1;left:50%;top:8%;height:84%;border-left:1px dashed #d5d1b365;pointer-events:none}
+.hm-clock-number{position:absolute;z-index:2;transform:translate(-50%,-50%);font:12px "Noto Serif SC",serif;color:#e3deca;text-shadow:0 1px 3px #101614;pointer-events:none}
+.hm-clock-hand{position:absolute;z-index:3;left:calc(50% - 14px);bottom:50%;width:28px;height:49px;margin:0;padding:0;border:0;border-radius:0;background:transparent;transform-origin:50% 100%;cursor:grab;touch-action:none}.hm-clock-hand:before{content:"";position:absolute;left:calc(50% - 1.5px);bottom:0;width:3px;height:100%;border-radius:4px;background:#d6c49e;box-shadow:0 0 4px #101614}.hm-clock-minute{height:66px}.hm-clock-minute:before{background:#a7c2be;width:2px;left:calc(50% - 1px)}.hm-clock-hand.is-dragging{cursor:grabbing;filter:drop-shadow(0 0 5px #bbd9d2)}.hm-clock-center{position:absolute;z-index:4;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#e0cfaa;box-shadow:0 0 4px #101614;pointer-events:none}
+.hm-clock-glass{position:absolute;z-index:5;inset:2%;border:1px solid #f0ecdc3d;border-radius:50%;background:linear-gradient(128deg,#fff4d322 0 22%,transparent 42% 73%,#eff1dc13 100%);box-shadow:inset 5px 5px 13px #fff4d512,inset -7px -8px 14px #11181436;pointer-events:none}
+/* 弹窗的通用按钮规则会把时针撑成矩形；在时钟内完全隔离该规则。 */
+.modal .hm-clock-hand{display:block!important;position:absolute!important;left:calc(50% - 14px)!important;bottom:50%!important;width:28px!important;min-width:0!important;height:49px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:transparent!important;box-shadow:none!important;text-align:initial!important;transform-origin:50% 100%!important}.modal .hm-clock-minute{height:66px!important}.modal .hm-clock-hand:hover{background:transparent!important}
+.hm-medical{padding:12px;background:#172522;color:#dbe7dc;border:1px solid #718b81}.hm-medical output{display:block;margin:12px 0;padding:10px;background:#06100e;color:#8fe0d8;letter-spacing:.3em;text-align:center}.hm-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.hm-keypad button{padding:8px;border:1px solid #758b80;background:#31453f;color:#ece5d4}
+@keyframes hmMist{from{transform:translateX(-4%)}to{transform:translateX(5%)}}@keyframes hmRing{50%{filter:brightness(1.5);transform:scale(1.08)}}@keyframes hmFall{0%{filter:blur(0);transform:scale(1)}63%{filter:blur(7px) contrast(1.35);transform:scale(1.12) translateY(-3%)}100%{filter:blur(0);transform:scale(1)}}
+@media(max-width:760px){.hm-wall-clock{left:72%;top:4%;width:clamp(78px,17vw,112px)}.hm-wall-clock-tag{font-size:7px}.hospital-memory-stage #handsLayer .hands3d{width:min(62vw,420px);bottom:-5%}.hm-clock{width:min(190px,60vw)}}
+
+/* 蓝环裂隙像章鱼呼吸，触手随主体伸缩。 */
+.hospital-memory-ring{width:clamp(118px,10vw,180px);height:auto;aspect-ratio:1;left:47%;top:27%;font:initial;text-shadow:none;filter:drop-shadow(0 0 11px #5ecad9);transform-origin:center;pointer-events:none}
+.hospital-memory-ring svg{display:block;width:100%;height:100%;overflow:visible}
+.hospital-memory-low-sanity .hospital-memory-ring{opacity:.88;animation:hmOctopusBreath 2.8s ease-in-out infinite}
+.hm-octopus-body{transform-origin:80px 82px;animation:hmOctopusBody 2.8s ease-in-out infinite}
+.hm-tentacle{transform-origin:80px 82px;animation:hmTentacleReach 2.8s ease-in-out infinite}
+.hm-tentacle:nth-child(even){animation-delay:-1.4s}
+@keyframes hmOctopusBreath{0%,100%{transform:scale(.86);filter:drop-shadow(0 0 5px #5ecad9);opacity:.56}50%{transform:scale(1.09);filter:drop-shadow(0 0 21px #9ff4f4);opacity:.95}}
+@keyframes hmOctopusBody{0%,100%{transform:scale(.96)}50%{transform:scale(1.06)}}
+@keyframes hmTentacleReach{0%,100%{transform:scale(.88) rotate(-3deg)}50%{transform:scale(1.08) rotate(3deg)}}
+
+/* 医院档案用生成的纸张和证件照作底图，文字由 DOM 清晰排印。 */
+.hm-jin-dossier{position:relative;width:min(470px,100%);margin:0 auto;color:#26352e;box-shadow:0 15px 28px #111a194a}
+.hm-jin-dossier>img{display:block;width:100%;height:auto}
+.hm-jin-dossier-heading{position:absolute;left:10%;top:11%;width:57%;display:grid;gap:4px;font:clamp(10px,1.55vw,16px)/1.35 "Noto Serif SC",serif}
+.hm-jin-dossier-heading strong{font-size:1.08em;letter-spacing:.04em}
+.hm-jin-dossier-notes{position:absolute;left:10%;right:9%;top:39%;font:clamp(10px,1.38vw,15px)/1.45 "Noto Serif SC",serif}
+.hm-jin-dossier-notes p{margin:0 0 5.5%}
+.hm-jin-dossier-notes strong{display:block;margin-top:10%;color:#873c34;font-size:1.25em;letter-spacing:.25em}
+
+/* 接近书架、打开柜门，再翻手册抽出夹页。 */
+.hospital-memory-scene.hm-approach-shelf>img{transform:scale(1.2) translateX(8%)!important;filter:brightness(.76) blur(.4px)!important}
+.hospital-memory-scene.hm-approach-manual>img{transform:scale(1.38) translate(8%,4%)!important;filter:brightness(.74)!important}
+.hm-manual-reveal{perspective:900px;margin:2px auto 15px;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#60746b,#18221f 70%)}
+.hm-manual-book{position:relative;width:min(310px,72vw);height:126px;margin-top:17px;transform-style:preserve-3d;filter:drop-shadow(0 12px 8px #0009);animation:hmManualSettle .55s ease-out both}
+.hm-manual-cover{position:absolute;z-index:3;inset:0 50% 0 0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(130deg,#15343b,#35717a 55%,#132d34);border:2px solid #b29a6c;color:#e6d9b6;font:14px Georgia,serif;letter-spacing:.2em;transform-origin:right center;animation:hmManualCoverOpen .9s .12s ease-out forwards;backface-visibility:hidden}
+.hm-manual-cover span{font:12px "Noto Serif SC",serif;letter-spacing:.08em}
+.hm-manual-page{position:absolute;top:0;bottom:0;width:50%;padding:13px 11px;background:linear-gradient(110deg,#d9d1b9,#f2ead4);color:#39413b;box-shadow:inset 0 0 15px #86765966;font:10px "Noto Serif SC",serif}
+.hm-manual-page-left{left:0}.hm-manual-page-right{right:0;transform-origin:left center;animation:hmManualPageTurn 1.1s .55s ease-in-out both}
+.hm-manual-page>i{display:block;height:3px;margin:10px 0;background:#817f7060}.hm-manual-page>i:nth-of-type(2){width:78%}.hm-manual-page>i:nth-of-type(3){width:89%}
+.hm-manual-insert{position:absolute;z-index:4;left:13%;top:27%;width:75%;padding:8px 5px;background:#ede7d5;border:1px solid #857c68;color:#46493f;box-shadow:0 5px 12px #1b211d78;text-align:center;animation:hmManualSlipOut 1.35s .8s cubic-bezier(.18,.76,.28,1) both}
+.hm-manual-insert strong,.hm-manual-insert small{display:block}.hm-manual-insert strong{font-size:9px}.hm-manual-insert small{margin-top:3px;font-size:7px;color:#77766d}
+.hm-manual-reveal>p{margin:0 0 8px;font-size:10px;color:#d9d9cb}
+.hm-assessment-paper{padding:16px 21px;background:#e2dbc8;color:#293a34;border:1px solid #a59b83;box-shadow:inset 0 0 20px #897d5c4a;animation:hmRecordPaperIn .55s 1s ease both}
+.hm-assessment-paper h3{margin:0 0 12px;text-align:center}.hm-assessment-paper p{margin:8px 0}
+@keyframes hmManualSettle{from{opacity:0;transform:translateY(-24px) rotateX(58deg) rotateZ(-9deg)}to{opacity:1;transform:rotateX(46deg) rotateZ(-4deg)}}
+@keyframes hmManualCoverOpen{to{transform:rotateY(-164deg)}}
+@keyframes hmManualPageTurn{0%{transform:rotateY(0)}65%,100%{transform:rotateY(-18deg)}}
+@keyframes hmManualSlipOut{0%{transform:translateY(0) scale(.8);opacity:.6}100%{transform:translateY(-25px) scale(1.04);opacity:1}}
+@keyframes hmRecordPaperIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+
+.hm-medical{display:grid;gap:10px;padding:18px;max-width:530px;margin:auto}.hm-medical h3,.hm-medical p{margin:0}.hm-medical label{display:grid;gap:3px;font-weight:bold}.hm-medical label small{font-weight:normal;color:#b8c9c1}.hm-medical input{width:100%;padding:11px 12px;border:1px solid #8aada1;background:#0b1715;color:#e7efea;font:16px monospace;letter-spacing:.07em}.hm-medical input:focus{outline:2px solid #a1d9cd;outline-offset:2px}.hm-medical button[type=submit]{justify-self:start;padding:10px 22px;background:#51665d;color:#f3eedf;cursor:pointer}.hm-login-feedback{min-height:1.5em;color:#f1b7a9}
+@media(max-width:760px){.hm-manual-reveal{min-height:135px}.hm-manual-book{height:104px}.hm-jin-dossier-heading{font-size:clamp(9px,2.6vw,13px)}.hm-jin-dossier-notes{font-size:clamp(9px,2.3vw,13px)}}
+@media(prefers-reduced-motion:reduce){.hospital-memory-ring,.hm-octopus-body,.hm-tentacle,.hm-manual-book,.hm-manual-cover,.hm-manual-page-right,.hm-manual-insert,.hm-assessment-paper{animation-duration:.01ms!important;animation-iteration-count:1!important}}

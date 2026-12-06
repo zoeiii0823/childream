@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240">
+  <rect x="12" y="10" width="396" height="220" rx="8" fill="#eee6d2" stroke="#76634d" stroke-width="8"/>
+  <path d="M32 58h356" stroke="#aa9879" stroke-width="2"/>
+  <text x="34" y="43" fill="#46544d" font-family="sans-serif" font-size="20" font-weight="700">证券成交交割单</text>
+  <text x="34" y="91" fill="#75634e" font-family="sans-serif" font-size="15">交易日期</text>
+  <text x="148" y="93" fill="#963e37" font-family="monospace" font-size="21" font-weight="700">2018年09月14日</text>
+  <path d="M34 111h350m-350 28h350m-350 28h350" stroke="#b5aa94" stroke-width="2"/>
+  <text x="35" y="199" fill="#6e6251" font-family="sans-serif" font-size="14">买入　镜海传媒　成交已确认</text>
+</svg>
